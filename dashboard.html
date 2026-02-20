@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="output.css">
+    <!-- Local JS Libraries -->
+    <script src="libs/cytoscape.min.js"></script>
+    <script src="libs/dagre.min.js"></script>
+    <script src="libs/cytoscape-dagre.min.js"></script>
+</head>
+
+<body class="bg-gray-900 text-white h-screen flex overflow-hidden">
+
+    <!-- Sidebar / Map List -->
+    <aside class="w-64 bg-gray-800 border-r border-gray-700 flex flex-col p-4">
+        <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500 mb-6">
+            MindSync Pro</h1>
+
+        <div class="flex items-center justify-between mb-4">
+            <span class="text-sm font-semibold text-gray-400 uppercase">Your Maps</span>
+            <button id="createMapBtn" class="text-blue-400 hover:text-blue-300 text-xl font-bold"
+                title="Create New Map">+</button>
+        </div>
+
+        <div id="mapList" class="flex-1 overflow-y-auto space-y-2">
+            <!-- Map items injected here -->
+            <p class="text-gray-500 text-sm text-center italic mt-4">No maps yet.</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col relative">
+        <!-- Toolbar -->
+        <header
+            class="h-14 border-b border-gray-700 flex items-center justify-between px-6 bg-gray-800/50 backdrop-blur z-10 relative">
+            <h2 id="currentMapTitle" class="text-lg font-medium">Select a Map</h2>
+
+            <div id="exportControls" class="hidden flex items-center space-x-2">
+                <!-- Theme Select -->
+                <select id="themeSelect"
+                    class="bg-gray-700 text-xs text-white rounded px-2 py-1 border border-gray-600 outline-none">
+                    <option value="default">Theme: Blue (Default)</option>
+                    <option value="light">Theme: Light</option>
+                    <option value="dark">Theme: Dark</option>
+                    <option value="vibrant">Theme: Vibrant</option>
+                </select>
+
+                <!-- Exports -->
+                <button id="exportPngBtn"
+                    class="text-xs bg-gray-700 hover:bg-gray-600 px-2 py-1 rounded text-white border border-gray-600">Export
+                    PNG</button>
+                <button id="exportJsonBtn"
+                    class="text-xs bg-gray-700 hover:bg-gray-600 px-2 py-1 rounded text-white border border-gray-600">Export
+                    JSON</button>
+
+                <div class="w-px h-4 bg-gray-600 mx-2"></div>
+
+                <button id="renameMapBtn"
+                    class="px-3 py-1 text-sm bg-gray-700 hover:bg-gray-600 rounded">Rename</button>
+                <button id="deleteMapBtn"
+                    class="px-3 py-1 text-sm bg-red-900/50 hover:bg-red-900 text-red-200 rounded">Delete</button>
+            </div>
+        </header>
+
+        <!-- Cytoscape Container -->
+        <div id="cy" class="w-full h-full bg-gray-900"></div>
+
+        <!-- Permanent Tip -->
+        <div
+            class="absolute bottom-4 right-4 bg-black/60 backdrop-blur px-3 py-1.5 rounded-full text-xs text-gray-300 pointer-events-none border border-white/10">
+            Hold <b>Ctrl</b> + <b>Click</b> to open links
+        </div>
+
+        <!-- Empty State Overlay -->
+        <div id="emptyState" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <div class="text-gray-600 text-lg">Select or create a map to get started</div>
+        </div>
+    </main>
+
+    <!-- Modals (Simple implementation) -->
+    <div id="modalOverlay" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+        <div class="bg-gray-800 p-6 rounded-xl shadow-2xl w-96 border border-gray-700">
+            <h3 id="modalTitle" class="text-xl font-bold mb-4">New Map</h3>
+            <input type="text" id="modalInput"
+                class="w-full bg-gray-900 border border-gray-600 rounded p-2 text-white focus:outline-none focus:border-blue-500 mb-4"
+                placeholder="Enter map name...">
+            <div class="flex justify-end space-x-2">
+                <button id="modalCancel" class="px-4 py-2 text-gray-400 hover:text-white">Cancel</button>
+                <button id="modalConfirm"
+                    class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded font-medium">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
